@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيد ميلاد عمر عفيفي 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(212, 175, 55, 0.4);
+      --gold: #d4af37;
+      --gold-light: #f6e27a;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172038 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* إخفاء الـ checkboxes اللي بتحكم في الصفحات من غير JS */
+    input[type="radio"], input[type="checkbox"] {
+      display: none;
+    }
+
+    /* البالونات الطايرة بـ CSS بس */
+    .balloons-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .b {
+      position: absolute;
+      bottom: -80px;
+      font-size: 2.8rem;
+      animation: floatUp linear infinite;
+      opacity: 0.85;
+    }
+    .b1 { left: 5%; animation-duration: 7s; animation-delay: 0s; }
+    .b2 { left: 18%; animation-duration: 9s; animation-delay: 1.5s; }
+    .b3 { left: 32%; animation-duration: 6.5s; animation-delay: 0.5s; }
+    .b4 { left: 48%; animation-duration: 8.5s; animation-delay: 2s; }
+    .b5 { left: 64%; animation-duration: 7.5s; animation-delay: 1s; }
+    .b6 { left: 78%; animation-duration: 9.5s; animation-delay: 0.2s; }
+    .b7 { left: 90%; animation-duration: 6.8s; animation-delay: 2.5s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-115vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* شاشة الدخول (بتتقفل بـ CSS لما تضغط على label) */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #1a2440 0%, #05080f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 9999;
+      padding: 20px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #intro-toggle:checked ~ #intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro h1 {
+      font-size: 2.4rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    #intro p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .open-btn {
+      display: inline-block;
+      padding: 16px 42px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0b1120;
+      background: linear-gradient(45deg, var(--gold), var(--gold-light));
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #tab-home:checked ~ header label[for="tab-home"],
+    #tab-about:checked ~ header label[for="tab-about"],
+    #tab-letter:checked ~ header label[for="tab-letter"],
+    #tab-wishes:checked ~ header label[for="tab-wishes"] {
+      background: var(--gold);
+      color: #070b14;
+    }
+
+    /* المحتوى والصفحات */
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 20px 90px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    #tab-home:checked ~ .container #page-home,
+    #tab-about:checked ~ .container #page-about,
+    #tab-letter:checked ~ .container #page-letter,
+    #tab-wishes:checked ~ .container #page-wishes {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الرئيسية */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 25px;
+      font-size: 1.05rem;
+    }
+
+    .hero-img {
+      flex: 0 0 280px;
+      margin: 0 auto;
+    }
+
+    .hero-img img {
+      width: 100%;
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      display: block;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--gold);
+      background: var(--gold);
+      color: #070b14;
+      font-size: 1rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* الكروت */
+    .title-box {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .title-box h1 {
+      color: var(--gold-light);
+      font-size: 2.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* الرسالة */
+    .letter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px;
+      line-height: 2;
+      font-size: 1.15rem;
+      margin-bottom: 25px;
+    }
+
+    .letter p {
+      margin-bottom: 15px;
+    }
+
+    /* زرار الصوت */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--gold);
+      color: #070b14;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- أدوات التحكم في الصفحات بـ CSS بس -->
+  <input type="checkbox" id="intro-toggle">
+  <input type="radio" name="page" id="tab-home" checked>
+  <input type="radio" name="page" id="tab-about">
+  <input type="radio" name="page" id="tab-letter">
+  <input type="radio" name="page" id="tab-wishes">
+
+  <!-- البالونات -->
+  <div class="balloons-wrap">
+    <div class="b b1">🎈</div>
+    <div class="b b2">🎉</div>
+    <div class="b b3">🎈</div>
+    <div class="b b4">✨</div>
+    <div class="b b5">🎈</div>
+    <div class="b b6">🎊</div>
+    <div class="b b7">🎈</div>
+  </div>
+
+  <!-- شاشة الدخول -->
+  <div id="intro">
+    <h1>🎉 عيد ميلاد سعيد يا عمر عفيفي 🎉</h1>
+    <p>اضغط تحت عشان تفتح المفاجأة 🎁</p>
+    <label for="intro-toggle" class="open-btn" id="open-btn">افتح الهدية يا عمر 🎁</label>
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="logo">عيد ميلاد عمر عفيفي ✨</div>
+    <div class="nav-btns">
+      <label for="tab-home" class="nav-btn">الرئيسية</label>
+      <label for="tab-about" class="nav-btn">ليه عمر؟</label>
+      <label for="tab-letter" class="nav-btn">رسالة ليك</label>
+      <label for="tab-wishes" class="nav-btn">الأمنيات 🎂</label>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- الصفحة 1 -->
+    <section id="page-home" class="page">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>كل سنة وأنت طيب يا عمر! 🎉</h1>
+          <h2>عمر عفيفي — أجدع أخ وصاحب</h2>
+          <p>
+            النهاردة مش يوم عادي، النهاردة عيد ميلاد النجم عمر عفيفي. عملتلك الموقع ده
+            بالبالين والأغنية والكلام الحلو عشان يبقى ذكرى مميزة ليك دايماً.
+          </p>
+          <div class="btn-group">
+            <label for="tab-about" class="btn">ليه بنحبك  ؟ 👈</label>
+            <label for="tab-letter" class="btn btn-outline">اقرأ الرسالة 💌</label>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="عمر.jpg" alt="عمر عفيفي">
+        </div>
+      </div>
+    </section>
+
+    <!-- الصفحة 2 -->
+    <section id="page-about" class="page">
+      <div class="title-box">
+        <h1>ليه بنحب عمر عفيفي؟ 🌟</h1>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>💪 الجدعنة والمواقف</h3>
+          <p>أول واحد بتلاقيه جنبك وقت الشدة قبل الفرح، ومواقفك دايماً بتشرف.</p>
+        </div>
+        <div class="card">
+          <h3>😄 الضحكة والروح الحلوة</h3>
+          <p>أي قعدة أنت فيها بتتحول لضحك وهزار وذكريات حلوة متتنسيش.</p>
+        </div>
+        <div class="card">
+          <h3>👔 الشياكة والذوق</h3>
+          <p>دايماً متألق في لبسك وأسلوبك وكلامك مع كل الناس.</p>
+        </div>
+        <div class="card">
+          <h3>❤️ القلب الأبيض</h3>
+          <p>قلبك صافي ونيتك حلوة، وعمرك ما بتشيل من حد.</p>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content: center;">
+        <label for="tab-home" class="btn btn-outline">الرئيسية</label>
+        <label for="tab-letter" class="btn">كمل للرسالة 💌</label>
+      </div>
+    </section>
+
+    <!-- الصفحة 3 -->
+    <section id="page-letter" class="page">
+      <div class="title-box">
+        <h1>رسالة من القلب لعمر عفيفي 💌</h1>
+      </div>
+      <div class="letter">
+        <p>أخويا وصاحبي الغالي <strong>عمر عفيفي</strong>،</p>
+        <p>
+          كل سنة وأنت بألف خير وصحة وسعادة، ويا رب السنة الجديدة من عمرك تكون
+          مليانة خير ورزق ونجاح وتحقيق كل أحلامك.
+        </p>
+        <p>
+          مكنتش عايز عيد ميلادك يعدي عادي، لأنك بجد تستاهل حاجة تليق بيك.
+          عدينا بمواقف كتير وأثبتت إنك مش مجرد صاحب، أنت أخ بجد.
+        </p>
+        <p>كل سنة وأنت طيب يا نجم وعقبال مليون سنة!</p>
+        <p style="text-align: left; color: var(--gold-light); font-weight: 900;">
+          من أخوك وصاحبك دايماً ❤️
+        </p>
+      </div>
+      <div class="btn-group" style="justify-content: center;">
+        <label for="tab-about" class="btn btn-outline">السابق</label>
+        <label for="tab-wishes" class="btn">شوف الأمنيات 🎂</label>
+      </div>
+    </section>
+
+    <!-- الصفحة 4 -->
+    <section id="page-wishes" class="page">
+      <div class="title-box">
+        <h1>دعواتنا ليك يا عمر عفيفي 🎂</h1>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>✨ الصحة والستر</h3>
+          <p>ربنا يديم عليك الصحة والستر وراحة البال.</p>
+        </div>
+        <div class="card">
+          <h3>🏆 النجاح والتوفيق</h3>
+          <p>يا رب كل خطوة تاخدها تكون موفق فيها وتوصل لهدفك.</p>
+        </div>
+        <div class="card">
+          <h3>💰 الرزق الواسع</h3>
+          <p>ربنا يفتحلك أبواب الرزق من وسع ويباركلك في كل تعبك.</p>
+        </div>
+      </div>
+      <div class="card" style="text-align: center; padding: 30px; border: 2px solid var(--gold); margin-bottom: 20px;">
+        <h2 style="color: var(--gold-light);">🎉 Happy Birthday Omar Afifi 🎉</h2>
+      </div>
+      <div class="btn-group" style="justify-content: center;">
+        <label for="tab-home" class="btn">العودة للرئيسية 🏠</label>
+      </div>
+    </section>
+  </div>
+
+  <!-- زرار تشغيل الموسيقى -->
+  <button id="music-btn" type="button">🔊 تشغيل الموسيقى</button>
+
+  <!-- الأغنية -->
+  <audio id="customAudio" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let audioCtx = null;
+    let musicLoop = null;
+    let isPlaying = false;
+    const customAudio = document.getElementById('customAudio');
+    const musicBtn = document.getElementById('music-btn');
+
+    const notes = [
+      [261.63, 0.3], [261.63, 0.15], [293.66, 0.45], [261.63, 0.45], [349.23, 0.45], [329.63, 0.9],
+      [261.63, 0.3], [261.63, 0.15], [293.66, 0.45], [261.63, 0.45], [392.00, 0.45], [349.23, 0.9],
+      [261.63, 0.3], [261.63, 0.15], [523.25, 0.45], [440.00, 0.45], [349.23, 0.45], [329.63, 0.45], [293.66, 0.7],
+      [466.16, 0.3], [466.16, 0.15], [440.00, 0.45], [349.23, 0.45], [392.00, 0.45], [349.23, 1.0]
+    ];
+
+    function playMelody() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      let t = audioCtx.currentTime;
+      notes.forEach(([f, d]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + d);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + d);
+        t += d + 0.04;
+      });
+      return t - audioCtx.currentTime;
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      musicBtn.textContent = '⏸️ إيقاف الموسيقى';
+      customAudio.play().catch(() => {
+        const dur = playMelody() * 1000;
+        musicLoop = setInterval(playMelody, dur + 300);
+      });
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      musicBtn.textContent = '🔊 تشغيل الموسيقى';
+      customAudio.pause();
+      if (musicLoop) { clearInterval(musicLoop); musicLoop = null; }
+    }
+
+    musicBtn.addEventListener('click', () => { isPlaying ? stopMusic() : startMusic(); });
+    document.getElementById('open-btn').addEventListener('click', startMusic);
+  </script>
+</body>
+</html>
